@@ -8,9 +8,9 @@ import Shell from "../_home/Shell";
 export const revalidate = 60;
 
 export const metadata = {
-  title: "Blog",
+  title: "Blog o marketingu za firme: cene, oglasi i SEO",
   description:
-    "Digitl Blog: članci o marketingu, rastu i izgradnji brendova koji se izdvajaju.",
+    "Koliko koštaju sajt, SEO i oglasi i kako da ih proverite pre nego što platite. Praktični tekstovi o marketingu za firme u Srbiji.",
   alternates: { canonical: "/journal" },
 };
 
