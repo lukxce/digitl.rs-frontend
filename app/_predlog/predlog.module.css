@@ -1,5 +1,5 @@
-/* /predlog: a blue field with one address bar, the visitor's site hanging
-   from it, and the two cards that change it and ask for the real thing. */
+/* /predlog: a blue field with the promise and a form that asks one question at
+   a time, then how it goes, the price, our work and the questions. */
 
 .root {
   --mesh: radial-gradient(rgb(255 255 255 / 0.17) 1.5px, transparent 1.9px);
@@ -69,435 +69,297 @@
 .call:hover {
   background: rgb(255 255 255 / 0.14);
 }
+/* ── the stage: the promise, the form, the answers so far ─────────────── */
+.stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding-top: clamp(14px, 3vw, 44px);
+}
 .intro {
   display: grid;
-  justify-items: center;
-  gap: clamp(12px, 1.4vw, 18px);
-  padding: clamp(18px, 3vw, 40px) 0 clamp(22px, 2.6vw, 36px);
-  text-align: center;
+  align-content: end;
+  gap: clamp(12px, 1.6vw, 24px);
 }
 .intro h1 {
-  font-size: clamp(42px, 6.1vw, 92px);
-  letter-spacing: -0.055em;
-  line-height: 0.98;
+  font-size: clamp(44px, 6.6vw, 104px);
+  letter-spacing: -0.06em;
+  line-height: 0.94;
 }
 .intro h1 span,
 .close h2 span {
   color: var(--secondary);
 }
 .intro p {
-  max-width: 33em;
+  max-width: 31em;
   font-size: clamp(16px, 1.45vw, 20px);
   line-height: 1.5;
-  color: rgb(255 255 255 / 0.9);
-  text-wrap: balance;
+  color: rgb(255 255 255 / 0.92);
 }
-
-/* ── the address bar ──────────────────────────────────────────────────── */
 .intro p b {
   font-weight: 800;
   color: #fff;
 }
-.bar {
-  position: relative;
-  z-index: 3;
-  display: flex;
-  align-items: center;
-  width: min(100%, 700px);
-  height: clamp(66px, 6vw, 84px);
-  margin: 0 auto;
-  padding: 0 9px 0 clamp(22px, 2.4vw, 34px);
-  border-radius: 999px;
-  background: #fff;
-  color: var(--ink);
-  box-shadow: 0 24px 50px -14px rgb(8 8 28 / 0.6);
-}
-.bar:focus-within {
-  box-shadow:
-    0 0 0 4px var(--secondary),
-    0 24px 50px -14px rgb(8 8 28 / 0.6);
-}
-.bar input {
-  flex: 1;
-  min-width: 0;
-  height: 100%;
-  border: 0;
-  background: none;
-  font-size: clamp(20px, 2.3vw, 31px);
-  font-weight: 700;
-  letter-spacing: -0.035em;
-  outline: none;
-}
-.bar input::placeholder {
-  color: #6b6b7b;
-  opacity: 1;
-}
-.bar button {
-  display: inline-flex;
-  flex: none;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  height: calc(100% - 18px);
-  aspect-ratio: 1;
-  border-radius: 999px;
-  background: var(--secondary);
-  color: var(--ink);
-  font-size: 17px;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  transition:
-    background 0.25s var(--ease),
-    transform 0.2s var(--ease);
-}
-.bar button span {
-  display: none;
-}
-.bar button:hover {
-  background: #b4f86e;
-}
-.bar button:active,
-.send:active,
-.again:active {
-  transform: scale(0.97);
-}
-@media (min-width: 640px) {
-  .bar button {
-    padding: 0 26px;
-    aspect-ratio: auto;
-  }
-  .bar button span {
-    display: inline;
-  }
-}
-
-/* ── the stage ────────────────────────────────────────────────────────── */
-.stage {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 18px;
-  max-width: 1320px;
-  margin: 0 auto;
-}
-.view {
-  display: grid;
-  justify-items: center;
-  align-content: start;
-  min-width: 0;
-  /* the cloth starts behind the bar */
-  margin-top: -34px;
-}
-.look,
-.ask {
-  align-self: start;
-  border-radius: 30px;
-  padding: clamp(20px, 2vw, 26px);
-  background: #fff;
-  color: var(--ink);
-  box-shadow: 0 30px 60px -34px rgb(8 8 28 / 0.75);
-}
-.ask {
-  scroll-margin-top: 16px;
-}
-@media (min-width: 720px) and (max-width: 1079px) {
+@media (min-width: 980px) {
   .stage {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    gap: 28px clamp(32px, 5vw, 80px);
   }
-  .view {
-    grid-column: 1 / -1;
+  .intro {
+    padding-top: clamp(10px, 2.4vw, 40px);
   }
-}
-@media (min-width: 1080px) {
-  .stage {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 408px) minmax(0, 1fr);
-    gap: clamp(20px, 2.4vw, 40px);
-  }
-  .view {
+  .card {
     grid-column: 2;
-    grid-row: 1;
-  }
-  .look,
-  .ask {
-    position: sticky;
-    top: 20px;
-  }
-  .look {
-    grid-column: 1;
-    grid-row: 1;
-    margin-top: 30px;
-  }
-  .ask {
-    grid-column: 3;
-    grid-row: 1;
-    margin-top: 30px;
+    grid-row: 1 / span 2;
   }
 }
 
-/* ── the blind ────────────────────────────────────────────────────────── */
-.blindBox {
-  display: grid;
-  justify-items: center;
-  width: min(100% - 34px, 400px);
-  min-height: 576px;
-  align-content: start;
-}
-.blind {
-  position: relative;
-  overflow: hidden;
-  width: 100%;
-  background: #fff;
-  box-shadow: 0 40px 70px -26px rgb(8 8 28 / 0.8);
-}
-.blind::after {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto;
-  height: 62px;
-  background: linear-gradient(rgb(8 8 28 / 0.34) 40%, transparent);
-  pointer-events: none;
-}
-.cloth {
-  position: absolute;
-  inset: auto 0 0;
+/* ── the card ─────────────────────────────────────────────────────────── */
+.card {
   display: flex;
   flex-direction: column;
+  align-self: start;
+  min-width: 0;
+  overflow: clip;
+  padding: clamp(22px, 3vw, 44px);
+  border-radius: clamp(30px, 3vw, 44px);
+  background: #fff;
+  color: var(--ink);
+  box-shadow: 0 40px 80px -34px rgb(8 8 28 / 0.8);
+  scroll-margin-top: 14px;
 }
-.url {
-  display: flex;
-  flex: none;
-  align-items: flex-end;
-  justify-content: center;
-  gap: 6px;
-  height: 74px;
-  padding: 0 16px 10px;
-  overflow: hidden;
-  background: #ececf2;
-  font-size: 14px;
-  font-weight: 700;
-  line-height: 1.3;
-  color: var(--ink-2);
-  white-space: nowrap;
-}
-.url svg {
-  flex: none;
-  margin-bottom: 2px;
-}
-.window {
-  flex: 1;
-  min-height: 0;
-  overflow: hidden;
-}
-.scale {
-  width: 390px;
-  transform-origin: 0 0;
-}
-/* longer than a sample's turn, so it is still down when the blind goes up */
-.peek {
-  animation: peek 5s var(--ease);
-}
-@keyframes peek {
-  0%,
-  22% {
-    transform: none;
-  }
-  52%,
-  100% {
-    transform: translateY(-330px);
-  }
-}
-.hem {
-  z-index: 1;
-  width: calc(100% + 18px);
-  height: 13px;
-  margin-top: -2px;
-  border-radius: 99px;
-  background: var(--ink);
-}
-.pull {
+.track {
   position: relative;
-  display: grid;
-  justify-items: center;
-  gap: 8px;
-  padding: 15px 14px 4px;
-  font-size: 14.5px;
-  font-weight: 700;
+  height: 10px;
+  margin: 18px 24px 40px;
+  border-radius: 99px;
+  background: var(--grey);
 }
-.root .pull::before {
-  content: "";
+.fill {
   position: absolute;
-  top: 0;
-  width: 3px;
-  height: 16px;
-  background: var(--ink);
+  inset: 0;
+  border-radius: 99px;
+  background: var(--accent);
+  transform-origin: 0 50%;
 }
-.pull i {
-  width: 27px;
-  height: 27px;
-  border: 7px solid #fff;
+.ring {
+  position: absolute;
+  top: -19px;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin-left: -24px;
   border-radius: 50%;
-  transition: transform 0.35s var(--ease);
+  background: var(--accent);
+  color: #fff;
+  box-shadow: 0 0 0 5px #fff;
 }
-.pull:hover i {
-  transform: translateY(4px);
+.ring svg {
+  width: 21px;
+  height: auto;
+  margin-bottom: -6px;
+  overflow: visible;
 }
-.auto {
-  margin-top: 10px;
-  font-size: 14px;
+.ring[data-done] svg {
+  margin: 0;
+}
+.ring path {
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+}
+.card form {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+.body {
+  display: grid;
+  gap: 24px;
+  align-content: start;
+}
+@media (min-width: 980px) {
+  /* the buttons stay put while short questions change */
+  .body {
+    min-height: 296px;
+  }
+}
+.card h2 {
+  font-size: clamp(31px, 3.1vw, 46px);
+  line-height: 1.02;
+  text-wrap: balance;
+  outline: none;
+}
+.hint {
+  margin-top: 12px;
+  font-size: 16px;
   line-height: 1.45;
-  color: rgb(255 255 255 / 0.9);
-  text-align: center;
+  color: var(--ink-3);
 }
-
-/* ── the two cards ────────────────────────────────────────────────────── */
-.look,
-.ask form {
+.fields {
   display: grid;
-  gap: 16px;
+  gap: 18px;
 }
-.look h2,
-.ask h2 {
-  margin-bottom: 2px;
-  font-size: 25px;
-  letter-spacing: -0.04em;
-}
-.look legend,
-.look label span,
-.ask legend,
-.ask label > span {
-  padding: 0;
-  font-size: 14px;
-  font-weight: 700;
-  color: var(--ink-2);
-}
-.look label,
-.ask label {
+.two {
   display: grid;
-  gap: 7px;
+  gap: 16px 12px;
+}
+@media (min-width: 560px) {
+  .two {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.field {
+  display: grid;
+  gap: 8px;
+  align-content: start;
   min-width: 0;
 }
-.look input,
-.ask input:not([type="checkbox"]),
-.ask textarea {
+.field > span {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink-2);
+}
+.card .field input,
+.card .field textarea {
+  display: block;
   width: 100%;
-  min-height: 48px;
-  padding: 11px 15px;
+  min-height: 56px;
+  padding: 14px 18px;
   border: 0;
-  border-radius: 15px;
+  border-radius: 18px;
   background: var(--mist);
   box-shadow: inset 0 0 0 1px var(--line-2);
-  font-size: 16px;
-  font-weight: 500;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.45;
+  transition: box-shadow 0.2s var(--ease);
 }
-.ask textarea {
-  display: block;
+.card .field textarea {
   resize: vertical;
 }
-.look input::placeholder,
-.ask input::placeholder,
-.ask textarea::placeholder {
+.card .field .big {
+  min-height: 68px;
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+.card .field ::placeholder {
   color: #6f6f7c;
   opacity: 1;
 }
-.look input:focus,
-.ask input:not([type="checkbox"]):focus,
-.ask textarea:focus {
+.card .field input:focus,
+.card .field textarea:focus {
   background: #fff;
-  box-shadow: inset 0 0 0 2px var(--accent);
+  box-shadow: inset 0 0 0 3px var(--accent);
   outline: none;
-  border-radius: 15px;
+  border-radius: 18px;
 }
-.ask input[aria-invalid="true"] {
-  box-shadow: inset 0 0 0 2px var(--spark);
+.card .field [aria-invalid="true"] {
+  box-shadow: inset 0 0 0 3px var(--spark);
 }
-.trades {
+
+/* ── choices ──────────────────────────────────────────────────────────── */
+.choices {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 9px;
+  gap: 8px;
 }
-.root .trades button {
-  min-height: 38px;
-  padding: 7px 13px;
-  border-radius: 999px;
+.root .choice {
+  min-height: 48px;
+  padding: 10px 19px 11px;
+  border-radius: 99px;
   background: var(--mist);
-  font-size: 14px;
-  font-weight: 600;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
   line-height: 1.2;
   transition:
     background 0.2s var(--ease),
     color 0.2s var(--ease);
 }
-@media (pointer: coarse) {
-  .root .trades button {
-    min-height: 44px;
-  }
-}
-.root .trades button:hover {
+.root .choice:hover {
   background: var(--grey);
 }
-.root .trades button[aria-pressed="true"] {
+.root .choice[aria-pressed="true"] {
   background: var(--accent);
   color: #fff;
 }
-.pair {
-  display: grid;
-  grid-template-columns: minmax(0, 0.7fr) minmax(0, 1fr);
-  gap: 10px;
-  align-items: end;
-}
-.colours {
-  display: grid;
-  grid-template-columns: repeat(7, minmax(0, 44px));
-  gap: 6px;
-  margin-top: 9px;
-}
-.root .colours button {
-  aspect-ratio: 1;
-  min-height: 34px;
-  border: 4px solid #fff;
-  border-radius: 50%;
-  background: var(--c);
-  box-shadow: 0 0 0 1px var(--line-2);
-  transition: box-shadow 0.2s var(--ease);
-}
-.root .colours .own {
-  background: linear-gradient(135deg, var(--c) 50%, var(--c2) 50%);
-}
-.root .colours button[aria-pressed="true"] {
-  box-shadow: 0 0 0 3px var(--accent);
-}
-.other {
-  margin-top: 10px;
-}
-.layouts {
+.goals {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
-  margin-top: 9px;
+  gap: 10px;
 }
-.root .layouts button {
-  min-height: 52px;
-  padding: 8px 12px;
-  border-radius: 15px;
+@media (min-width: 560px) {
+  .goals {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.root .goal {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+  min-height: 112px;
+  padding: 18px;
+  border-radius: 24px;
+  text-align: left;
+}
+.goal svg {
+  color: var(--accent);
+}
+.goal[aria-pressed="true"] svg {
+  color: var(--secondary);
+}
+.styles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.root .style {
+  position: relative;
+  min-height: 0;
+  padding: 0;
+  border-radius: 20px;
   background: var(--mist);
-  font-size: 14px;
-  font-weight: 600;
-  line-height: 1.2;
-  transition: box-shadow 0.2s var(--ease);
 }
-.root .layouts button:hover {
-  background: var(--grey);
+.style img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border-radius: 20px;
+  object-fit: cover;
 }
-.root .layouts button[aria-pressed="true"] {
-  box-shadow: inset 0 0 0 3px var(--accent);
+.root .style[aria-pressed="true"] {
+  box-shadow:
+    0 0 0 3px #fff,
+    0 0 0 7px var(--accent);
 }
-
+.style i {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--secondary);
+  color: var(--ink);
+}
 .domainNote {
-  min-height: 2.8em;
-  margin-top: -8px;
-  font-size: 14px;
+  margin-top: 8px;
+  font-size: 15px;
   line-height: 1.4;
   color: var(--ink-3);
+}
+.fields > .domainNote {
+  margin-top: -8px;
 }
 .domainNote[data-state="free"] {
   font-weight: 700;
@@ -507,38 +369,17 @@
   font-weight: 700;
   color: #a63a32;
 }
-.root .tick {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-height: 32px;
-  margin-top: -12px;
-  cursor: pointer;
-}
-.tick input {
-  width: 20px;
-  height: 20px;
-  accent-color: var(--accent);
-}
-.reach {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
-}
-.reach legend {
-  margin-bottom: 7px;
-}
 .root .trap {
   position: absolute;
   width: 1px;
   height: 1px;
-  min-height: 0;
   padding: 0;
   opacity: 0;
   pointer-events: none;
 }
 .error {
-  font-size: 14.5px;
+  margin-top: 16px;
+  font-size: 15.5px;
   font-weight: 700;
   line-height: 1.4;
   color: #a63a32;
@@ -546,23 +387,48 @@
 .error:empty {
   display: none;
 }
+
+/* ── onwards ──────────────────────────────────────────────────────────── */
+.nav {
+  display: flex;
+  gap: 10px;
+  margin-top: 26px;
+}
+.root .back {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--mist);
+  transition: background 0.2s var(--ease);
+}
+.root .back:hover {
+  background: var(--grey);
+}
 .root .send,
 .root .again {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 12px;
-  min-height: 58px;
-  padding: 0 28px;
+  min-height: 64px;
+  padding: 0 30px;
   border-radius: 999px;
   background: var(--accent);
   color: #fff;
-  font-size: 18px;
+  font-size: 19px;
   font-weight: 800;
   letter-spacing: -0.025em;
   transition:
     background 0.25s var(--ease),
     transform 0.2s var(--ease);
+}
+.root .send {
+  flex: 1;
+  padding: 0 18px;
+  white-space: nowrap;
 }
 .root .send:hover {
   background: var(--accent-deep);
@@ -571,34 +437,34 @@
   opacity: 0.6;
   cursor: progress;
 }
+.send svg,
+.again svg {
+  transition: transform 0.3s var(--ease);
+}
+.send:hover svg,
+.again:hover svg {
+  transform: translateX(5px);
+}
+.send:active,
+.again:active {
+  transform: scale(0.97);
+}
 .micro {
-  font-size: 13.5px;
+  margin-top: 16px;
+  font-size: 14px;
   line-height: 1.5;
   color: var(--ink-3);
 }
 .done {
   display: grid;
   justify-items: start;
-  gap: 16px;
-  padding: 10px 0;
-}
-.done h2 {
-  font-size: 34px;
-  outline: none;
+  gap: 18px;
 }
 .done p {
-  font-size: 17px;
+  font-size: 19px;
   line-height: 1.5;
   color: var(--ink-2);
   overflow-wrap: anywhere;
-}
-.doneMark {
-  display: grid;
-  place-items: center;
-  width: 62px;
-  height: 62px;
-  border-radius: 50%;
-  background: var(--secondary);
 }
 .doneLink {
   display: inline-flex;
@@ -607,6 +473,50 @@
   min-height: 44px;
   font-weight: 800;
   color: var(--accent);
+}
+
+/* ── the answers so far ───────────────────────────────────────────────── */
+.recap {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+}
+.recap:empty {
+  display: none;
+}
+.root .recap button {
+  display: grid;
+  grid-template-columns: minmax(6.9em, 24%) minmax(0, 1fr) 16px;
+  gap: 12px;
+  align-items: center;
+  width: 100%;
+  max-width: 520px;
+  min-height: 52px;
+  padding: 10px 20px;
+  border-radius: 20px;
+  background: rgb(8 8 28 / 0.26);
+  color: #fff;
+  font-size: 15.5px;
+  text-align: left;
+  transition: background 0.2s var(--ease);
+}
+.root .recap button:hover:enabled {
+  background: rgb(8 8 28 / 0.46);
+}
+.root .recap button:disabled {
+  cursor: default;
+}
+.recap span {
+  color: rgb(255 255 255 / 0.86);
+}
+.recap b {
+  overflow: hidden;
+  font-weight: 800;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.recap svg {
+  color: var(--secondary);
 }
 
 /* ── how it goes ──────────────────────────────────────────────────────── */

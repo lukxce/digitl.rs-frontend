@@ -10,8 +10,13 @@ const LINES = [
   ["delatnost", "Delatnost", 60],
   ["mesto", "Mesto", 80],
   ["usluge", "Usluge", 300],
+  ["ciljevi", "Posetilac treba", 200],
+  ["stil", "Sviđaju im se", 200],
+  ["boje", "Boje", 120],
+  ["uzor", "Sajt koji im se sviđa", 200],
+  ["internet", "Već imaju", 40],
   ["domen", "Domen", 120],
-  ["izgled", "Izabran izgled", 120],
+  ["profil", "Profil na mrežama", 200],
   ["ime", "Ime", 100],
   ["telefon", "Telefon", 40],
   ["napomena", "Napomena", 1500],
@@ -57,7 +62,7 @@ export async function POST(request) {
     );
 
   const text = [
-    "Zahtev za predlog sajta (rok: 2 radna dana)",
+    "Zahtev za predlog celog sajta (rok: 2 radna dana)",
     ...LINES.map(([key, label, max]) => {
       const value = clean(data[key], max);
       return value ? `${label}: ${value}` : null;
