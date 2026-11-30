@@ -1,120 +1,132 @@
+import { Phone } from "../_home/icons";
 import s from "./site.module.css";
 
-/* The visitor's site, as a 390px page. Everything that is theirs (name,
-   place, services, phone) comes in as props; colours and type are set as
-   custom properties, the three layouts are data attributes. */
+/* The visitor's site in one of our real designs, as a 390px page. Whatever is
+   theirs (name, place, trade, services, phone) comes in as props. */
 
-const FONT = {
-  archivo: "var(--p-archivo), sans-serif",
-  fraunces: "var(--p-fraunces), serif",
-  dm: "var(--p-dm), serif",
-  space: "var(--p-space), sans-serif",
-  outfit: "var(--p-outfit), sans-serif",
-};
-
-/* "Salon Lana" should get an L, not another S */
+/* "Moler Savić" should get an S, as on our own sites */
 const COMMON =
-  /^(salon|studio|ordinacija|advokat|advokatska kancelarija|moler|auto servis|autoservis|kafe|kafić|bistro|restoran|elektro|frigo|vodo|teretana|frizerski salon|dr)\s+/i;
+  /^(salon|studio|ordinacija|advokat|moler|auto servis|autoservis|kafe|kafić|bistro|restoran|elektro|električar|klima servis|klima|servis|frigo|vodo|vodoinstalater|stolarija|frizerski salon|dr|pr|szr)\s+/i;
 const initial = (name) => {
   const rest = name.trim().replace(COMMON, "");
   return (rest || name).trim().charAt(0).toUpperCase() || "V";
 };
 
-export default function Site({ trade, look, name, city, services, phone }) {
-  const t = trade;
-  const colour = look.colour;
-  const skin = {
-    ...t,
-    accent: colour?.accent ?? t.accent,
-    accentInk: colour ? "#ffffff" : t.accentInk,
-    ink: t.id === "fit" ? t.ink : (colour?.ink ?? t.ink),
-    soft:
-      colour && t.id !== "fit"
-        ? `color-mix(in oklab, ${colour.accent} 13%, white)`
-        : t.soft,
-    bg: colour && t.id !== "fit" ? "#ffffff" : t.bg,
-  };
-  const Art = t.Art;
-  const list = services.length ? services : t.services;
-  const kind = [t.id === "drugo" ? null : t.label, city]
-    .filter(Boolean)
-    .join(" · ");
-  const picture = (
-    <div className={s.art}>
-      <Art c={skin} />
-    </div>
-  );
-  const cta = <span className={s.cta}>{t.cta}</span>;
+export default function Site({
+  trade: t,
+  layout,
+  colour,
+  name,
+  city,
+  work,
+  services,
+  phone,
+}) {
+  const accent = colour?.accent ?? t.accent;
+  const call = phone ? `Pozovite ${phone}` : "Pozovite nas";
+  const head = t.id === "drugo" && work ? ["", work] : t.head;
+  const list = services.length
+    ? services.slice(0, 4).map((x) => [x, "", null])
+    : t.services;
+  const photo = layout === "photo" && t.hero;
 
   return (
     <div
       className={s.page}
-      data-hero={look.layout}
-      data-dark={t.id === "fit" ? "" : undefined}
-      data-caps={t.display === "archivo" ? "" : undefined}
       style={{
-        "--bg": skin.bg,
-        "--fg": t.id === "fit" ? "#ffffff" : skin.ink,
-        "--band": skin.ink,
-        "--acc": skin.accent,
-        "--acc-ink": skin.accentInk,
-        "--soft": skin.soft,
-        "--display": FONT[t.display],
-        "--weight": t.weight,
-        "--ui": FONT[t.ui],
+        "--acc": accent,
+        "--acc-ink": colour ? "#ffffff" : t.accentInk,
+        "--acc-2": colour ? accent : (t.gradient ?? accent),
+        "--fg": t.ink,
+        "--bg": colour
+          ? `linear-gradient(200deg, color-mix(in oklab, ${accent} 17%, white), #f7f7f9 50%, color-mix(in oklab, ${accent} 11%, white))`
+          : t.bg,
+        "--r": `${t.radius}px`,
+        "--pill": `${t.pill}px`,
       }}
     >
       <div className={s.top}>
-        <span className={s.logo}>{initial(name)}</span>
-        <span className={s.brand}>
-          <b>{name}</b>
-          {kind ? <em>{kind}</em> : null}
-        </span>
         <span className={s.menu}>
           <i />
           <i />
+          <i />
         </span>
+        <span className={s.logo}>{initial(name)}</span>
+        <b>{name}</b>
+        <span className={s.contact}>Kontakt</span>
       </div>
 
-      {look.layout === "band"
-        ? <div className={s.band}>
-            {picture}
-            <div className={s.bandText}>
-              <strong className={s.head}>{t.headline}</strong>
-              {cta}
+      <div className={s.hero}>
+        {city ? <span className={s.badge}>{city} i okolina</span> : null}
+        <strong className={s.head}>
+          {head[0]}
+          <span>
+            {head[1]}
+            {t.headCity && city ? ` ${city}` : ""}
+          </span>
+        </strong>
+        <p>{t.text}</p>
+        <span className={s.call}>{call}</span>
+        <span className={s.second}>{t.second}</span>
+        <ul>
+          {t.checks.map((x) => (
+            <li key={x}>{x}</li>
+          ))}
+        </ul>
+        {photo
+          ? <div className={s.photo}>
+              <span>Vaše radno vreme</span>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={`${photo}&w=720&h=606`}
+                alt=""
+                width={360}
+                height={303}
+                decoding="async"
+              />
+              <i>
+                <Phone size={21} />
+              </i>
             </div>
-          </div>
-        : look.layout === "card"
-          ? <div className={s.cardHero}>
-              {picture}
-              <strong className={s.head}>{t.headline}</strong>
-              {cta}
-            </div>
-          : <div className={s.splitHero}>
-              <strong className={s.head}>{t.headline}</strong>
-              {picture}
-              {cta}
+          : <div className={s.card}>
+              <em>Zakažite termin</em>
+              <b>{phone || "Vaš broj telefona"}</b>
+              <div>
+                <span>Radno vreme</span>
+                <span>Upisujete vi</span>
+              </div>
+              <div>
+                <span>Pokrivamo</span>
+                <span>{city ? `${city} i okolina` : "Vaše mesto"}</span>
+              </div>
+              <span className={s.ask}>Pošaljite upit</span>
             </div>}
+      </div>
 
       <div className={s.block}>
-        <em className={s.eyebrow}>Usluge</em>
-        <div className={s.services}>
-          {list.slice(0, 4).map((x, i) => (
-            // biome-ignore lint/suspicious/noArrayIndexKey: two services may share a name while typing
-            <span key={i}>{x}</span>
-          ))}
-        </div>
-      </div>
-
-      <div className={s.strip}>
-        <span>
-          <em>Radno vreme</em>
-          <b>Upisujete vi</b>
-        </span>
-        <span>
-          <em>Telefon</em>
-          <b>{phone || "Vaš broj"}</b>
-        </span>
+        <em>Usluge</em>
+        <strong>Naše usluge</strong>
+        {list.map(([title, text, img], i) => (
+          // biome-ignore lint/suspicious/noArrayIndexKey: two services may share a name while typing
+          <div className={s.service} key={i}>
+            {img
+              ? // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={`${img}&w=720&h=330`}
+                  alt=""
+                  width={360}
+                  height={165}
+                  loading="lazy"
+                  decoding="async"
+                />
+              : null}
+            <div>
+              <b>{title}</b>
+              {text ? <p>{text}</p> : null}
+              <span>Saznajte više →</span>
+            </div>
+          </div>
+        ))}
       </div>
     </div>
   );

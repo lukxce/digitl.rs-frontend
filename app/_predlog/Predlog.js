@@ -14,11 +14,12 @@ import p from "./predlog.module.css";
 import Site from "./Site";
 import { COLORS, LAYOUTS, TRADES, tradeById } from "./trades";
 
-/* The landing page of the 199 € ads. It does what the "Adresa" ad shows: a
-   firm's name goes into the bar and its site rolls down from under it. The
-   preview is automatic and says so; the form asks for the real proposal. */
+/* The landing page of the 199 € ads, which all end on "Prvo vidite svoj sajt"
+   and this same bar: a firm's name goes in and its site rolls down from under
+   it, in a design we really built. The preview is automatic and says so; the
+   form asks for the real proposal. */
 
-const DEMO = ["moler", "frizer", "klima", "bistro", "zubar", "auto"];
+const DEMO = ["elektro", "moler", "klima"];
 
 const FAQ = [
   {
@@ -27,11 +28,11 @@ const FAQ = [
   },
   {
     q: "Da li se predlog plaća?",
-    a: `Ne. Predlog početne strane je besplatan i ne obavezuje vas ni na šta. Šaljemo ga za ${OFFER.days}.`,
+    a: `Ne. Predlog početne strane je besplatan i šaljemo ga za ${OFFER.days}. Ako vam se ne svidi, ne plaćate ništa.`,
   },
   {
     q: "Da li će sajt izgledati kao prikaz na ovoj strani?",
-    a: "Prikaz na ovoj strani pravi se automatski, a tekst i slike u njemu su primer. Predlog koji vam šaljemo pravimo za vašu firmu i njene usluge.",
+    a: "Prikaz koristi dizajn sajtova koje smo napravili i sam ubacuje vaše podatke. Tekst i slike su primer. Predlog koji vam šaljemo pravimo za vašu firmu i njene usluge.",
   },
   {
     q: "Na koga glasi domen?",
@@ -101,10 +102,11 @@ const DOMAIN_NOTE = {
   other: "Uživo proveravamo samo .rs domene. Ovaj ćemo proveriti mi.",
 };
 
-export default function Predlog({ work, fonts }) {
+export default function Predlog({ projects, fonts }) {
   // the site being shown
   const [name, setName] = useState("");
   const [tradeId, setTradeId] = useState("");
+  const [trade2, setTrade2] = useState(""); // their own trade, when it is not on the list
   const [city, setCity] = useState("");
   const [services, setServices] = useState("");
   const [colour, setColour] = useState("");
@@ -186,7 +188,7 @@ export default function Predlog({ work, fonts }) {
         .filter(Boolean),
     [services],
   );
-  const hero = layout || trade.hero;
+  const hero = trade.hero ? layout || trade.layout : "call";
   const domain =
     typedDomain === null ? suggest(firm) : cleanDomain(typedDomain);
   const check = useDomainCheck(domain, mine && !owned);
@@ -197,6 +199,7 @@ export default function Predlog({ work, fonts }) {
         city: city.trim(),
         services: list,
         phone: phone.trim(),
+        work: trade2.trim(),
         domain: domain || "vasa-firma.rs",
       }
     : {
@@ -204,6 +207,7 @@ export default function Predlog({ work, fonts }) {
         city: sample.city,
         services: [],
         phone: "",
+        work: "",
         domain: suggest(sample.sample),
       };
   const roll = mine ? `mine-${trade.id}-${hero}-${shown}` : `demo-${demo}`;
@@ -265,13 +269,15 @@ export default function Predlog({ work, fonts }) {
         body: JSON.stringify({
           data: {
             firma: firm,
-            delatnost: tradeById(tradeId)?.label ?? "",
+            delatnost:
+              (tradeId === "drugo" && trade2.trim()) ||
+              (tradeById(tradeId)?.label ?? ""),
             mesto: city,
             usluge: list.join(", "),
             domen: domain ? `${domain}${domainState}` : "",
             izgled: [
               `boja: ${COLORS.find((x) => x.id === colour)?.name ?? "po delatnosti"}`,
-              `raspored: ${LAYOUTS.find((x) => x.id === hero)?.name}`,
+              `prvi ekran: ${LAYOUTS.find((x) => x.id === hero)?.name}`,
             ].join(", "),
             ime: person,
             telefon: phone,
@@ -314,11 +320,12 @@ export default function Predlog({ work, fonts }) {
           <main>
             <div className={p.intro}>
               <h1>
-                Kako bi izgledao <span>vaš sajt?</span>
+                Prvo vidite <span>svoj sajt.</span>
               </h1>
               <p>
-                Upišite ime firme i pogledajte. Besplatan predlog, napravljen za
-                vašu firmu, šaljemo za {OFFER.days}.
+                Upišite ime firme i pogledajte. Za {OFFER.days} šaljemo
+                besplatan predlog. Ne svidi vam se? Ne plaćate ništa.{" "}
+                <b>Izrada sajta je {OFFER.price}.</b>
               </p>
             </div>
 
@@ -349,25 +356,24 @@ export default function Predlog({ work, fonts }) {
 
             <div className={p.stage} ref={stageRef}>
               <div className={p.view}>
-                <Blind roll={roll} domain={site.domain}>
+                <Blind roll={roll} domain={site.domain} peek={!mine}>
                   <Site
                     trade={trade}
-                    look={{
-                      layout: hero,
-                      colour: mine
-                        ? COLORS.find((x) => x.id === colour)
-                        : undefined,
-                    }}
+                    layout={hero}
+                    colour={
+                      mine ? COLORS.find((x) => x.id === colour) : undefined
+                    }
                     name={site.name}
                     city={site.city}
+                    work={site.work}
                     services={site.services}
                     phone={site.phone}
                   />
                 </Blind>
                 <p className={p.auto}>
                   {mine
-                    ? "Ovo je automatski prikaz. Tekst i slike su primer."
-                    : `Primer: ${sample.sample}, izmišljena firma.`}
+                    ? "Automatski prikaz. Dizajn je naš, a tekst i slike su primer."
+                    : "Dizajn je sa sajta koji smo napravili. Firma je izmišljena."}
                 </p>
               </div>
 
@@ -390,6 +396,17 @@ export default function Predlog({ work, fonts }) {
                       </button>
                     ))}
                   </div>
+                  {tradeId === "drugo"
+                    ? <input
+                        type="text"
+                        className={p.other}
+                        aria-label="Vaša delatnost"
+                        placeholder="Upišite, na primer Stolar"
+                        maxLength={40}
+                        value={trade2}
+                        onChange={(e) => touch(setTrade2)(e.target.value)}
+                      />
+                    : null}
                 </fieldset>
                 <div className={p.pair}>
                   <label>
@@ -439,26 +456,23 @@ export default function Predlog({ work, fonts }) {
                     ))}
                   </div>
                 </fieldset>
-                <fieldset>
-                  <legend>Raspored</legend>
-                  <div className={p.layouts}>
-                    {LAYOUTS.map((x) => (
-                      <button
-                        key={x.id}
-                        type="button"
-                        data-l={x.id}
-                        aria-pressed={hero === x.id}
-                        aria-label={x.name}
-                        title={x.name}
-                        onClick={() => touch(setLayout)(x.id)}
-                      >
-                        <i />
-                        <i />
-                        <i />
-                      </button>
-                    ))}
-                  </div>
-                </fieldset>
+                {trade.hero
+                  ? <fieldset>
+                      <legend>Prvi ekran</legend>
+                      <div className={p.layouts}>
+                        {LAYOUTS.map((x) => (
+                          <button
+                            key={x.id}
+                            type="button"
+                            aria-pressed={hero === x.id}
+                            onClick={() => touch(setLayout)(x.id)}
+                          >
+                            {x.name}
+                          </button>
+                        ))}
+                      </div>
+                    </fieldset>
+                  : null}
               </section>
 
               <section
@@ -609,9 +623,9 @@ export default function Predlog({ work, fonts }) {
                           <ArrowRight size={20} />
                         </button>
                         <p className={p.micro}>
-                          Predlog je besplatan i ne obavezuje. Izrada sajta je{" "}
-                          {OFFER.price}. {OFFER.note} Podatke koristimo samo da
-                          vam pošaljemo predlog i javimo se.
+                          Ne svidi vam se predlog? Ne plaćate ništa. Izrada
+                          sajta je {OFFER.price}. {OFFER.note} Podatke koristimo
+                          samo da vam pošaljemo predlog i javimo se.
                         </p>
                       </motion.form>}
                 </AnimatePresence>
@@ -621,7 +635,7 @@ export default function Predlog({ work, fonts }) {
         </div>
 
         <section className={p.steps}>
-          <h2>Prvo vidite, pa odlučite.</h2>
+          <h2>Ne svidi vam se? Ne plaćate ništa.</h2>
           <ol>
             <li>
               <span className={p.s1} aria-hidden="true">
@@ -629,7 +643,10 @@ export default function Predlog({ work, fonts }) {
                 <b />
               </span>
               <h3>Pošaljete zahtev</h3>
-              <p>Uz ime firme stižu nam i boja i raspored koje ste izabrali.</p>
+              <p>
+                Uz ime firme stižu nam i delatnost, boja i izgled koje ste
+                izabrali.
+              </p>
             </li>
             <li>
               <span className={p.s2} aria-hidden="true">
@@ -644,12 +661,16 @@ export default function Predlog({ work, fonts }) {
             </li>
             <li>
               <span className={p.s3} aria-hidden="true">
-                <b>Radimo</b>
-                <i>Ne, hvala</i>
+                <b>
+                  Radimo <em>{OFFER.price}</em>
+                </b>
+                <i>
+                  Ne, hvala <em>0 €</em>
+                </i>
               </span>
               <h3>Odlučujete</h3>
               <p>
-                Ako vam se sviđa, dogovaramo izradu. Ako ne, ne plaćate ništa.
+                Ako vam se predlog sviđa, dogovaramo izradu. Ako ne, tu je kraj.
               </p>
             </li>
           </ol>
@@ -685,11 +706,11 @@ export default function Predlog({ work, fonts }) {
           </div>
         </section>
 
-        {work.length
+        {projects.length
           ? <section className={p.work}>
-              <h2>Sajtovi koje smo napravili za uslužne firme</h2>
+              <h2>Sajtovi koje smo napravili za majstore</h2>
               <ul>
-                {work.map((w) => (
+                {projects.map((w) => (
                   <li key={w.slug}>
                     <Link href={w.href}>
                       {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -709,10 +730,6 @@ export default function Predlog({ work, fonts }) {
                   </li>
                 ))}
               </ul>
-              <p>
-                Ovo su primeri našeg rada, a ne sajtovi iz ponude od{" "}
-                {OFFER.price}.
-              </p>
             </section>
           : null}
 

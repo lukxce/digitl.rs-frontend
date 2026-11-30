@@ -11,8 +11,8 @@ const BAR = 74;
 /** The site hanging from the address bar like a shop blind, as in the ad.
     A new `roll` pulls it up and lets the next one down; anything else (the
     name, a colour) just changes on the cloth. The ring at the hem shows the
-    whole page. */
-export default function Blind({ roll, domain, children }) {
+    whole page. `peek` scrolls a sample down to its photograph. */
+export default function Blind({ roll, domain, peek, children }) {
   const box = useRef(null);
   const page = useRef(null);
   const still = useReducedMotion();
@@ -24,7 +24,7 @@ export default function Blind({ roll, domain, children }) {
     if (!box.current) return;
     const k = box.current.clientWidth / PAGE;
     const tall = page.current?.offsetHeight;
-    const base = window.matchMedia("(min-width: 1080px)").matches ? 636 : 470;
+    const base = window.matchMedia("(min-width: 1080px)").matches ? 700 : 500;
     setSize((was) =>
       was.k === k && was.base === base && (!tall || was.page === tall)
         ? was
@@ -81,7 +81,9 @@ export default function Blind({ roll, domain, children }) {
                 className={p.scale}
                 style={{ transform: `scale(${size.k})` }}
               >
-                <div ref={measure}>{children}</div>
+                <div ref={measure} className={peek ? p.peek : undefined}>
+                  {children}
+                </div>
               </div>
             </div>
           </div>

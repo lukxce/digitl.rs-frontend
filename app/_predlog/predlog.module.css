@@ -86,14 +86,18 @@
   color: var(--secondary);
 }
 .intro p {
-  max-width: 35em;
-  font-size: clamp(16px, 1.35vw, 19px);
+  max-width: 33em;
+  font-size: clamp(16px, 1.45vw, 20px);
   line-height: 1.5;
   color: rgb(255 255 255 / 0.9);
   text-wrap: balance;
 }
 
 /* ── the address bar ──────────────────────────────────────────────────── */
+.intro p b {
+  font-weight: 800;
+  color: #fff;
+}
 .bar {
   position: relative;
   z-index: 3;
@@ -212,6 +216,11 @@
     grid-column: 2;
     grid-row: 1;
   }
+  .look,
+  .ask {
+    position: sticky;
+    top: 20px;
+  }
   .look {
     grid-column: 1;
     grid-row: 1;
@@ -281,6 +290,20 @@
 .scale {
   width: 390px;
   transform-origin: 0 0;
+}
+/* longer than a sample's turn, so it is still down when the blind goes up */
+.peek {
+  animation: peek 5s var(--ease);
+}
+@keyframes peek {
+  0%,
+  22% {
+    transform: none;
+  }
+  52%,
+  100% {
+    transform: translateY(-330px);
+  }
 }
 .hem {
   z-index: 1;
@@ -443,21 +466,23 @@
 .root .colours button[aria-pressed="true"] {
   box-shadow: 0 0 0 3px var(--accent);
 }
+.other {
+  margin-top: 10px;
+}
 .layouts {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 8px;
   margin-top: 9px;
 }
 .root .layouts button {
-  display: grid;
-  align-content: start;
-  gap: 5px;
-  height: 84px;
-  padding: 9px;
-  overflow: hidden;
+  min-height: 52px;
+  padding: 8px 12px;
   border-radius: 15px;
   background: var(--mist);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.2;
   transition: box-shadow 0.2s var(--ease);
 }
 .root .layouts button:hover {
@@ -465,37 +490,6 @@
 }
 .root .layouts button[aria-pressed="true"] {
   box-shadow: inset 0 0 0 3px var(--accent);
-}
-.layouts i {
-  display: block;
-  height: 8px;
-  border-radius: 3px;
-  background: var(--ink-3);
-}
-.layouts i:first-child {
-  height: 34px;
-  border-radius: 8px;
-  background: var(--accent-mid);
-}
-.layouts i:last-child {
-  width: 55%;
-  background: var(--accent);
-}
-.layouts [data-l="band"] i:first-child {
-  margin: -9px -9px 0;
-  border-radius: 0;
-  height: 42px;
-}
-.layouts [data-l="split"] i:first-child {
-  order: 1;
-  height: 30px;
-  border-radius: 2px;
-}
-.layouts [data-l="split"] i:last-child {
-  order: 2;
-}
-.layouts [data-l="card"] i:last-child {
-  justify-self: center;
 }
 
 .domainNote {
@@ -715,6 +709,8 @@
   line-height: 1;
 }
 .s3 {
+  flex-wrap: wrap;
+  align-content: center;
   justify-content: center;
   gap: 10px;
   background: var(--mist);
@@ -736,6 +732,16 @@
 .s3 i {
   background: #fff;
   box-shadow: var(--ring);
+}
+.s3 em {
+  margin-left: 6px;
+  font-style: normal;
+}
+.s3 b em {
+  color: var(--secondary);
+}
+.s3 i em {
+  color: var(--accent);
 }
 
 /* ── price and keys ───────────────────────────────────────────────────── */
@@ -827,7 +833,7 @@
 }
 @media (min-width: 800px) {
   .work ul {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 .work a {

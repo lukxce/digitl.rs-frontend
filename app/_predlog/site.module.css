@@ -1,193 +1,272 @@
-/* A phone-width page (390px), scaled by its parent to fit the blind. */
+/* A phone-width page (390px), scaled by its parent to fit the blind. Sizes,
+   corners and shadows are the ones on our live sites. */
 .page {
   width: 390px;
-  min-height: 900px;
-  padding-bottom: 34px;
-  background: var(--bg);
+  padding-bottom: 40px;
+  background: #fff;
   color: var(--fg);
-  font-family: var(--ui);
-  font-size: 15px;
-  line-height: 1.35;
+  font-family: var(--p-geist), system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
   text-align: left;
 }
 .page em {
   font-style: normal;
 }
+.page img {
+  display: block;
+  width: 100%;
+  object-fit: cover;
+}
 .top {
   display: flex;
   align-items: center;
-  gap: 11px;
-  padding: 22px 20px 16px;
+  gap: 10px;
+  height: 68px;
+  padding: 0 24px;
+  border-bottom: 1px solid rgb(11 11 22 / 0.07);
+  background: #fff;
+}
+.menu {
+  display: grid;
+  flex: none;
+  gap: 4px;
+  margin-right: auto;
+}
+.menu i {
+  width: 17px;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
 }
 .logo {
   display: grid;
   place-items: center;
   flex: none;
-  width: 40px;
-  height: 40px;
-  border-radius: 12px;
+  width: 28px;
+  height: 28px;
+  border-radius: min(9px, var(--r));
   background: var(--acc);
   color: var(--acc-ink);
-  font-family: var(--display);
-  font-size: 21px;
-  font-weight: var(--weight);
+  font-size: 16px;
+  font-weight: 800;
   line-height: 1;
 }
-.brand {
-  display: grid;
-  flex: 1;
-  gap: 2px;
-  min-width: 0;
-}
-.brand b {
+.top b {
   overflow: hidden;
-  font-family: var(--display);
-  font-size: 19px;
-  font-weight: var(--weight);
-  line-height: 1.2;
+  font-size: 16px;
+  font-weight: 700;
   letter-spacing: -0.01em;
   white-space: nowrap;
   text-overflow: ellipsis;
 }
-.brand em {
-  overflow: hidden;
-  font-size: 12px;
-  font-weight: 600;
-  color: color-mix(in oklab, var(--acc) 82%, var(--fg));
-  white-space: nowrap;
-  text-overflow: ellipsis;
-}
-.menu {
-  display: grid;
-  gap: 6px;
-}
-.menu i {
-  width: 23px;
-  height: 2px;
-  background: currentColor;
-}
-.head {
-  display: block;
-  font-family: var(--display);
-  font-size: 37px;
-  font-weight: var(--weight);
-  line-height: 1.06;
-  letter-spacing: -0.015em;
-  text-wrap: balance;
-}
-.page[data-caps] .head {
-  letter-spacing: -0.035em;
-}
-.cta {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 52px;
-  margin-top: 18px;
-  border-radius: 999px;
+.contact {
+  flex: none;
+  margin-left: auto;
+  padding: 8px 16px;
+  border-radius: var(--pill);
   background: var(--acc);
   color: var(--acc-ink);
-  font-size: 16px;
-  font-weight: 600;
-}
-.art {
-  overflow: hidden;
-}
-.band {
-  position: relative;
-  padding-top: 218px;
-  background: var(--band);
-  color: #fff;
-}
-.page[data-dark] .band {
-  background: #1b1b1b;
-}
-.band .art {
-  position: absolute;
-  inset: 0 0 auto;
-  height: 226px;
-}
-.bandText {
-  position: relative;
-  padding: 22px 20px 28px;
-  background: inherit;
-}
-.cardHero {
-  padding: 4px 16px 22px;
-  text-align: center;
-}
-.cardHero .art {
-  height: 226px;
-  margin-bottom: 20px;
-  border-radius: 26px;
-}
-.splitHero {
-  padding: 12px 20px 22px;
-}
-.splitHero .head {
-  font-size: 43px;
-}
-.splitHero .art {
-  height: 206px;
-  margin-top: 20px;
-  border-radius: 4px;
-}
-.page[data-hero="split"] .cta,
-.page[data-hero="split"] .logo,
-.page[data-hero="split"] .services span,
-.page[data-hero="split"] .strip {
-  border-radius: 5px;
-}
-.block {
-  padding: 24px 20px 4px;
-}
-.eyebrow {
   font-size: 14px;
   font-weight: 600;
-  color: color-mix(in oklab, var(--acc) 82%, var(--fg));
 }
-.services {
+.hero {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
-  margin-top: 12px;
+  justify-items: start;
+  padding: 40px 24px 48px;
+  background: var(--bg);
 }
-.services span {
-  min-height: 76px;
-  padding: 14px;
-  border-radius: 16px;
-  background: color-mix(in oklab, var(--fg) 5%, var(--bg));
-  font-size: 15px;
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+  padding: 4px 13px 5px;
+  border: 1px solid color-mix(in oklab, var(--acc) 30%, white);
+  border-radius: 99px;
+  background: rgb(255 255 255 / 0.86);
+  font-size: 14px;
   font-weight: 600;
-  overflow-wrap: anywhere;
+  color: color-mix(in oklab, var(--acc) 78%, black);
 }
-.services span::before {
+.badge::before {
   content: "";
-  display: block;
-  width: 10px;
-  height: 10px;
-  margin-bottom: 9px;
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
   background: var(--acc);
 }
-.strip {
+.head {
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+}
+.head span {
+  background: linear-gradient(90deg, var(--acc), var(--acc-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.hero p {
+  margin-top: 16px;
+  font-size: 18px;
+  line-height: 1.55;
+  color: color-mix(in oklab, var(--fg) 68%, white);
+}
+.call,
+.second {
+  margin-top: 26px;
+  padding: 13px 28px;
+  border-radius: var(--pill);
+  background: var(--acc);
+  color: var(--acc-ink);
+  font-size: 14.5px;
+  font-weight: 600;
+  box-shadow: 0 10px 15px -3px color-mix(in srgb, var(--acc) 28%, transparent);
+}
+.second {
+  margin-top: 12px;
+  border: 1px solid color-mix(in oklab, var(--fg) 15%, transparent);
+  background: rgb(255 255 255 / 0.7);
+  color: var(--fg);
+  box-shadow: none;
+}
+.hero ul {
+  display: grid;
+  gap: 6px;
+  margin: 28px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 14.5px;
+  color: color-mix(in oklab, var(--fg) 82%, white);
+}
+.hero li::before {
+  content: "✓";
+  margin-right: 10px;
+  font-weight: 800;
+  color: var(--acc);
+}
+.photo {
+  position: relative;
+  width: 100%;
+  margin-top: 44px;
+}
+.photo img {
+  height: 288px;
+  border-radius: var(--r);
+  box-shadow: 0 24px 40px -18px rgb(11 11 22 / 0.35);
+}
+.photo > span {
+  position: absolute;
+  top: -16px;
+  right: 18px;
+  padding: 6px 15px;
+  border-radius: min(99px, var(--pill));
+  background: #fff;
+  font-size: 12.5px;
+  font-weight: 600;
+  box-shadow: 0 6px 16px -4px rgb(11 11 22 / 0.22);
+}
+.photo > i {
+  position: absolute;
+  right: 0;
+  bottom: 22px;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--acc);
+  color: var(--acc-ink);
+  box-shadow: 0 12px 24px -8px rgb(11 11 22 / 0.5);
+}
+.card {
+  display: grid;
+  width: 100%;
+  margin-top: 40px;
+  padding: 30px;
+  border-radius: calc(var(--r) + 2px);
+  background: #fff;
+  box-shadow: 0 24px 44px -22px rgb(11 11 22 / 0.45);
+}
+.card em,
+.block > em {
+  font-size: 14px;
+  font-weight: 600;
+  color: color-mix(in oklab, var(--acc) 85%, black);
+}
+.card b {
+  margin: 8px 0 18px;
+  font-size: 27px;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+}
+.card div {
   display: flex;
   justify-content: space-between;
-  gap: 16px;
-  margin: 18px 20px 0;
-  padding: 16px;
-  border-radius: 18px;
-  background: var(--soft);
+  gap: 18px;
+  padding: 11px 0;
+  border-top: 1px solid rgb(11 11 22 / 0.09);
+  font-size: 14.5px;
 }
-.strip span {
-  display: grid;
-  gap: 2px;
+.card div span:first-child {
+  color: color-mix(in oklab, var(--fg) 62%, white);
 }
-.strip em {
-  font-size: 12.5px;
-  opacity: 0.72;
+.card div span:last-child {
+  text-align: right;
 }
-.strip b {
-  font-size: 15px;
+.ask {
+  margin-top: 12px;
+  padding: 12px;
+  border-radius: var(--pill);
+  background: var(--fg);
+  color: #fff;
+  font-size: 14.5px;
   font-weight: 600;
+  text-align: center;
+}
+.block {
+  display: grid;
+  padding: 44px 24px 0;
+}
+.block > strong {
+  margin: 6px 0 22px;
+  font-size: 29px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+.service {
+  overflow: hidden;
+  margin-bottom: 20px;
+  border: 1px solid rgb(11 11 22 / 0.09);
+  border-radius: calc(var(--r) * 0.8);
+  box-shadow: 0 2px 6px rgb(11 11 22 / 0.06);
+}
+.service img {
+  height: 160px;
+}
+.service > div {
+  padding: 20px 20px 18px;
+}
+.service b {
+  font-size: 16px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.service p {
+  margin: 6px 0 0;
+  font-size: 14.5px;
+  color: color-mix(in oklab, var(--fg) 66%, white);
+}
+.service span {
+  display: block;
+  margin-top: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  color: color-mix(in oklab, var(--acc) 85%, black);
 }
